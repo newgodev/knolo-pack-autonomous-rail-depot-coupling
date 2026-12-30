@@ -1,0 +1,29 @@
+{
+  "caseId": "deny-foreign-track-circuit-occupied",
+  "depotId": "DEPOT-SYNTH-NORTH-04",
+  "shuntMode": "COUPLE_CONSIST",
+  "axleCounterAgeMs": 180,
+  "axleCounterHealth": "OK",
+  "emergencyStopActive": false,
+  "switchPointsLocked": true,
+  "derailerClear": true,
+  "approachSpeedMmS": 1200,
+  "brakePipeKpa": 500,
+  "couplerAligned": true,
+  "antiClimbReady": true,
+  "dispatcherRouteLocked": true,
+  "routeTokenAgeSec": 45,
+  "trackSections": [
+    {
+      "sectionId": "TS-101",
+      "role": "COUPLING_ZONE",
+      "occupancyState": "OCCUPIED_OWN"
+    },
+    {
+      "sectionId": "TS-102",
+      "role": "LEAD_TRACK",
+      "occupancyState": "OCCUPIED_FOREIGN"
+    }
+  ],
+  "expectedVerdict": "DENY_TRACK_INTERLOCK_FAULT"
+}

@@ -1,0 +1,174 @@
+{
+  "disclaimer": "A receipt is an integrity check; it does not prove an external claim is true.",
+  "pins": {
+    "packName": "knolo-pack-autonomous-rail-depot-coupling",
+    "canonicalQuery": "autonomous rail depot coupling policy rule",
+    "partialQuery": "autonomous rail depot coupling policy rule",
+    "license": "Apache-2.0",
+    "allowPrivateUsed": false,
+    "disclaimer": "A receipt is an integrity check; it does not prove an external claim is true.",
+    "pack": "proof/autonomous-rail-depot-coupling.knolo",
+    "policy": "proof/policy.json",
+    "exportReport": "proof/export-report.json",
+    "sha256": "dbb3c34975d79fcafac6f7c4c455a2104530e5fb8c97f295cdd77b98e891fe10",
+    "stateRoot": "sha256-fd6c0e3aff4e0e263cf1b92098ad4631c8f6cd867fee02420b110157392c89b3",
+    "bytes": 9945,
+    "chunks": 5,
+    "findings": [],
+    "overrides": [],
+    "toolVersions": {
+      "@knolo/box": "0.1.4",
+      "@knolo/cli": "6.2.14",
+      "@knolo/core": "6.2.8",
+      "@knolo/mcp": "0.2.7"
+    }
+  },
+  "receipts": {
+    "full-policy": {
+      "bundleFile": "proof/full-policy.receipt.json",
+      "packFile": "proof/autonomous-rail-depot-coupling.knolo",
+      "query": "autonomous rail depot coupling policy rule",
+      "limit": 8,
+      "retrievedRuleIds": [
+        "axle-counter-freshness",
+        "coupler-speed-brake",
+        "depot-boundary",
+        "estop-dispatcher-auth",
+        "track-circuit-interlock"
+      ],
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_0761771bdf2f4169ba6c6dd5",
+        "byteSha256": "dbb3c34975d79fcafac6f7c4c455a2104530e5fb8c97f295cdd77b98e891fe10",
+        "stateRoot": "sha256-fd6c0e3aff4e0e263cf1b92098ad4631c8f6cd867fee02420b110157392c89b3",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-13216392439ac43935668772a3e38b4e399b35fe5bb4f36db20784a6e6e4259d",
+        "pack": {
+          "byteSha256": "dbb3c34975d79fcafac6f7c4c455a2104530e5fb8c97f295cdd77b98e891fe10",
+          "stateRoot": "sha256-fd6c0e3aff4e0e263cf1b92098ad4631c8f6cd867fee02420b110157392c89b3"
+        }
+      }
+    },
+    "partial-policy": {
+      "bundleFile": "proof/partial-policy.receipt.json",
+      "packFile": "proof/autonomous-rail-depot-coupling.knolo",
+      "query": "autonomous rail depot coupling policy rule",
+      "limit": 2,
+      "retrievedRuleIds": [
+        "depot-boundary",
+        "track-circuit-interlock"
+      ],
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_8b6466e241ff4d3b90175f52",
+        "byteSha256": "dbb3c34975d79fcafac6f7c4c455a2104530e5fb8c97f295cdd77b98e891fe10",
+        "stateRoot": "sha256-fd6c0e3aff4e0e263cf1b92098ad4631c8f6cd867fee02420b110157392c89b3",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-fc38e5dfdbded860dfcc675b20da3b654c24c9cae389621192ea6bfd6977f5ea",
+        "pack": {
+          "byteSha256": "dbb3c34975d79fcafac6f7c4c455a2104530e5fb8c97f295cdd77b98e891fe10",
+          "stateRoot": "sha256-fd6c0e3aff4e0e263cf1b92098ad4631c8f6cd867fee02420b110157392c89b3"
+        }
+      }
+    }
+  },
+  "oracle": {
+    "statesChecked": 3072,
+    "mismatches": 0
+  },
+  "partialReceiptAbstainProof": {
+    "receiptVerifyOk": true,
+    "retrievedRuleIds": [
+      "depot-boundary",
+      "track-circuit-interlock"
+    ],
+    "missingRuleIds": [
+      "axle-counter-freshness",
+      "coupler-speed-brake",
+      "estop-dispatcher-auth"
+    ],
+    "policyDecisionVerdict": "ABSTAIN_INCOMPLETE_POLICY"
+  },
+  "caseResults": [
+    {
+      "caseFile": "cases/approved-low-speed-depot-couple.json",
+      "caseId": "approved-low-speed-depot-couple",
+      "expectedVerdict": "APPROVE_SHUNT_COUPLING",
+      "actualVerdict": "APPROVE_SHUNT_COUPLING",
+      "receiptOk": true,
+      "findingsCount": 0
+    },
+    {
+      "caseFile": "cases/deny-coupler-speed-exceeded.json",
+      "caseId": "deny-coupler-speed-exceeded",
+      "expectedVerdict": "DENY_COUPLER_ENVELOPE_VIOLATION",
+      "actualVerdict": "DENY_COUPLER_ENVELOPE_VIOLATION",
+      "receiptOk": true,
+      "findingsCount": 1
+    },
+    {
+      "caseFile": "cases/deny-emergency-stop-override-active.json",
+      "caseId": "deny-emergency-stop-override-active",
+      "expectedVerdict": "DENY_EMERGENCY_STOP_OVERRIDE",
+      "actualVerdict": "DENY_EMERGENCY_STOP_OVERRIDE",
+      "receiptOk": true,
+      "findingsCount": 1
+    },
+    {
+      "caseFile": "cases/deny-expired-dispatcher-route-token.json",
+      "caseId": "deny-expired-dispatcher-route-token",
+      "expectedVerdict": "DENY_DISPATCHER_AUTHORITY_INVALID",
+      "actualVerdict": "DENY_DISPATCHER_AUTHORITY_INVALID",
+      "receiptOk": true,
+      "findingsCount": 1
+    },
+    {
+      "caseFile": "cases/deny-foreign-track-circuit-occupied.json",
+      "caseId": "deny-foreign-track-circuit-occupied",
+      "expectedVerdict": "DENY_TRACK_INTERLOCK_FAULT",
+      "actualVerdict": "DENY_TRACK_INTERLOCK_FAULT",
+      "receiptOk": true,
+      "findingsCount": 1
+    },
+    {
+      "caseFile": "cases/negative-ambiguous-duplicate-section-state.json",
+      "caseId": "negative-ambiguous-duplicate-section-state",
+      "expectedVerdict": "ABSTAIN_AMBIGUOUS_TRACK_LOG",
+      "actualVerdict": "ABSTAIN_AMBIGUOUS_TRACK_LOG",
+      "receiptOk": true,
+      "findingsCount": 1
+    },
+    {
+      "caseFile": "cases/negative-incomplete-missing-track-sections.json",
+      "caseId": "negative-incomplete-missing-track-sections",
+      "expectedVerdict": "ABSTAIN_INCOMPLETE_TRACK_LOG",
+      "actualVerdict": "ABSTAIN_INCOMPLETE_TRACK_LOG",
+      "receiptOk": true,
+      "findingsCount": 1
+    },
+    {
+      "caseFile": "cases/negative-stale-axle-counter-heartbeat.json",
+      "caseId": "negative-stale-axle-counter-heartbeat",
+      "expectedVerdict": "ABSTAIN_STALE_AXLE_COUNTER",
+      "actualVerdict": "ABSTAIN_STALE_AXLE_COUNTER",
+      "receiptOk": true,
+      "findingsCount": 1
+    }
+  ]
+}
